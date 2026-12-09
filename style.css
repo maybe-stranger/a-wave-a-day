@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "Chewy";
+  src: url("assets/fonts/chewy.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ===== Easy-to-edit settings ===== */
+:root {
+  --stage-size: min(340px, 80vw);
+  --sprite: url("assets/doodle-sprite.png");  /* the GIF's frames, side by side */
+  --frames: 12;                               /* set by script.js from CONFIG */
+  --frame-ms: 80ms;
+  --wave-loops: 3;
+
+  --fade-duration: 0.5s;
+  --blush-fade: 0.9s;      /* how smoothly the cheeks turn red */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #fff; color: #000; }
+body { font-family: "Chewy", "Chalkboard SE", "Comic Sans MS", cursive, sans-serif; letter-spacing: 0.02em; }
+
+.page {
+  min-height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.25rem; padding: 1.5rem;
+}
+
+.stage { position: relative; width: var(--stage-size); aspect-ratio: 498 / 466; }
+.doodle, .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.overlay { overflow: visible; pointer-events: none; }
+
+/* GIF background is #fcfefc; this tiny lift makes it pure white */
+.doodle {
+  background-image: var(--sprite);
+  background-repeat: no-repeat;
+  background-size: calc(var(--frames) * var(--stage-size)) 100%;
+  background-position: 0 0;
+  filter: brightness(1.012);
+}
+.stage.is-waving .doodle {
+  animation: play calc(var(--frames) * var(--frame-ms)) steps(var(--frames)) var(--wave-loops);
+}
+@keyframes play {
+  from { background-position-x: 0; }
+  to   { background-position-x: calc(var(--frames) * var(--stage-size) * -1); }
+}
+
+/* ---- Shy cheeks: fade to red, then gently pulse (opacity only, no CSS transforms) ---- */
+.cheek-g { opacity: 0; transition: opacity var(--blush-fade) ease-in-out; }
+.stage.is-shy .cheek-g { opacity: 1; }
+.stage.is-shy .cheek { animation: blush-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes blush-pulse { from { opacity: 0.72; } to { opacity: 1; } }
+
+.message {
+  min-height: 1.6em; max-width: 22rem; text-align: center;
+  font-size: 1.45rem; -webkit-text-stroke: 0.4px #000; opacity: 0; transition: opacity var(--fade-duration) ease;
+}
+.message.visible { opacity: 1; }
+
+.hint {
+  min-height: 1.5em; max-width: 22rem; text-align: center; font-size: 1.05rem;
+  opacity: 0; transition: opacity var(--fade-duration) ease;
+}
+.hint.visible { opacity: 0.7; }
+
+.wave-btn {
+  font: inherit; font-size: 1.2rem; padding: 0.7rem 1.8rem; cursor: pointer;
+  background: #fff; color: #000; border: 2px solid #000; border-radius: 999px;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+.wave-btn:hover { background: #000; color: #fff; }
+.wave-btn:active { transform: scale(0.96); }
+.wave-btn:focus-visible { outline: 2px dashed #000; outline-offset: 4px; }
+
+/* Hearts burst from the doodle's centre */
+.hearts { position: absolute; left: 50%; top: 55%; width: 0; height: 0; pointer-events: none; overflow: visible; }
+.heart {
+  position: absolute; left: 0; top: 0; line-height: 1; opacity: 0;
+  animation: burst var(--dur) cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes burst {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0) rotate(0); }
+  15%  { opacity: 1; transform: translate(calc(-50% + var(--dx)*.25), calc(-50% + var(--dy)*.25)) scale(1.3) rotate(calc(var(--rot)*.2)); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 40px)) scale(.8) rotate(var(--rot)); }
+}
+
+/* Hearts burst from the doodle's centre */
+.hearts { position: absolute; left: 50%; top: 55%; width: 0; height: 0; pointer-events: none; overflow: visible; }
+.heart {
+  position: absolute; left: 0; top: 0; line-height: 1; opacity: 0;
+  animation: burst var(--dur) cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes burst {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(0) rotate(0); }
+  15%  { opacity: 1; transform: translate(calc(-50% + var(--dx)*.25), calc(-50% + var(--dy)*.25)) scale(1.3) rotate(calc(var(--rot)*.2)); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 40px)) scale(.8) rotate(var(--rot)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage.is-waving .arm { animation-duration: 0.01s; }
+}

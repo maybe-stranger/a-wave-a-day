@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood pura wavyyyy👋</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="stage" id="stage">
+      <!-- The GIF's frames as a sprite: frame 1 = idle, all frames = wave -->
+      <div class="doodle" role="img" aria-label="Doodle"></div>
+
+      <!-- Blush overlay, same coordinates as the GIF (498 x 466) -->
+      <svg class="overlay" viewBox="0 0 498 466" aria-hidden="true">
+        <defs>
+          <radialGradient id="blush">
+            <stop offset="0" stop-color="#ff2b2b" stop-opacity=".95"/>
+            <stop offset=".6" stop-color="#ff4d4d" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="cheek-g" transform="translate(213 237) rotate(117)"><ellipse class="cheek" rx="44" ry="22" fill="url(#blush)"/></g>
+        <g class="cheek-g" transform="translate(153 356) rotate(117)"><ellipse class="cheek" rx="44" ry="22" fill="url(#blush)"/></g>
+      </svg>
+
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+    </div>
+    <p class="message" id="message" aria-live="polite"></p>
+    <button class="wave-btn" id="wave-btn" type="button">Wave 👋</button>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
